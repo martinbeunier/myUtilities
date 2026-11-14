@@ -292,7 +292,6 @@ public static double[][]copyMatrix(double[][] matrix) {
 
 
 
-    public static double[][] inversion(double[][] matrix){return matrix;}
 
     public static double[][] transposition (double[][] matrix){
 
@@ -347,6 +346,7 @@ public static double[][]copyMatrix(double[][] matrix) {
 
 
 
-
+    private static double[][] inversion(double[][] matrix){return matrix;}
+    private static double[][] elimination(double[][] matrix){return matrix;}//gaus
 
 }

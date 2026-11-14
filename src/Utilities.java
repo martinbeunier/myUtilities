@@ -1,3 +1,5 @@
+import java.util.HashSet;
+
 public class Utilities {
     public static int min(int[] nums) {
         int smallestNumber = nums[0];
@@ -132,6 +134,60 @@ public class Utilities {
 
 
         return sum;
+    }
+
+    public static int[] removeDuplicates(int[] nums) {
+        if (nums.length == 0) {
+            return new int[0];
+        }
+
+        HashSet noDuplicates = new HashSet<>();
+        for (int i = 0; i < nums.length; i++) {
+
+               noDuplicates.add(nums[i]);
+
+        }
+
+        int[] export  = new int[noDuplicates.size()];
+        export[0] = min(nums);
+
+        for (int i = 1; i < noDuplicates.size(); i++) {
+            export[i] = nextMin(nums,export[i-1]);
+        }
+
+        return export;
+    }
+
+    public static int nextMin(int[] nums , int smallestNumber){
+        int nextSmallestNumber = max(nums);
+
+        for(int i = 0;i < nums.length ;i++)
+        {
+            if(nums[i]>smallestNumber && nums[i]<nextSmallestNumber ) {
+                nextSmallestNumber = nums[i];
+
+            }
+
+        }
+
+        return nextSmallestNumber;
+    }
+    public static int nextMax(int[] nums , int biggestNumber){
+
+
+
+        int nextBiggestNumber = min(nums);
+
+        for(int i = 0;i < nums.length ;i++)
+        {
+            if(nums[i]<biggestNumber && nums[i]>nextBiggestNumber ) {
+                nextBiggestNumber = nums[i];
+
+            }
+
+        }
+
+        return nextBiggestNumber;
     }
 
     public static double average(int[] nums){

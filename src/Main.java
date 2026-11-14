@@ -56,6 +56,13 @@ public class Main{
         };
        //
         System.out.println(Matrix.determinant(myNumbers3));
+
+        int[] myNumbers4 = {2,3,2,1,3,4,5,6,8};
+        System.out.println(Utilities.nextMin(myNumbers4,5));
+        System.out.println(Utilities.nextMax(myNumbers4,5));
+
+        Utilities.printArray(Utilities.removeDuplicates(myNumbers4));
+
     }
 
 }
