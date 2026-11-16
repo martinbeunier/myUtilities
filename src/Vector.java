@@ -43,6 +43,7 @@ public class Vector {
 
     //endregion
     //region scalar vector
+
     public static double[] multiply(double[] v ,double k) {
         double[] export = new double[v.length];
 

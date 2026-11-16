@@ -58,12 +58,56 @@ public class Main{
         System.out.println(Matrix.determinant(myNumbers3));
 
         int[] myNumbers4 = {2,3,2,1,3,4,5,6,8};
+        double[] myNumbers5 = {2,3,2,1,3,4,5,6,8};
         System.out.println(Utilities.nextMin(myNumbers4,5));
         System.out.println(Utilities.nextMax(myNumbers4,5));
 
         Utilities.printArray(Utilities.removeDuplicates(myNumbers4));
 
 
+        System.out.println(Utilities.median(myNumbers5));
+        System.out.println(Utilities.product(myNumbers4));
+
+        System.out.println(Utilities.weightedAverage(myNumbers5,myNumbers5));
+
+        String text = "Ahojk";
+        System.out.println(Useless.left(text,2));
+        System.out.println(Useless.right(text,3));
+
+        System.out.println(Utilities.epicRound(93,16));
+        System.out.println(Utilities.epicRound(85,16));
+        System.out.println(Utilities.epicRound(-93,16));
+        System.out.println(Utilities.epicRound(-85,16));
+        System.out.println();
+        System.out.println(Utilities.epicRound(-85,0));
+        System.out.println();
+        System.out.println(Utilities.epicRound(93.5,16));
+        System.out.println(Utilities.epicRound(85.3,16));
+        System.out.println(Utilities.epicRound(-93.5,16));
+        System.out.println(Utilities.epicRound(-85.3,16));
+        System.out.println();
+        System.out.println(Utilities.epicRound(93.5,0.25));
+        System.out.println(Utilities.epicRound(85.3,0.25));
+        System.out.println(Utilities.epicRound(-93.5,0.25));
+        System.out.println(Utilities.epicRound(-85.3,0.25));
+        System.out.println();
+        System.out.println(Utilities.epicRound(12, 5));                  // 10
+        System.out.println(Utilities.epicRound(13, 5));                  // 15
+        System.out.println();
+        System.out.println(Utilities.epicRound(-12, 5));                 // -10
+        System.out.println(Utilities.epicRound(-13, 5));                 // -15
+        System.out.println();
+        System.out.println(Utilities.epicRound(0, 5));                   // 0
+        System.out.println(Utilities.epicRound(5, 5));                   // 5
+        System.out.println();
+        System.out.println(Utilities.epicRound(2.5, 5));                 // 0 nebo 5
+        System.out.println(Utilities.epicRound(-2.5, 5));                // -5 nebo 0
+        System.out.println();
+        System.out.println(Utilities.epicRound(5, 0));                   // 0 (podle tvé implementace)
+        System.out.println(Utilities.epicRound(5, -2));                  // 6
+        System.out.println();
+        System.out.println(Utilities.epicRound(0.3, 0.1));                // 0.3
+        System.out.println(Utilities.epicRound(Double.MAX_VALUE, 0.1));   // extrémní případ
 
 
     }

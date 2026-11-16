@@ -32,7 +32,15 @@ public class Utilities {
     }
 
     public static void printArray(int[] input){
-        int[] output = new int[input.length];
+
+        for(int i = 0;i <input.length ;i++){
+            System.out.print(input[i] +" ");
+        }
+        System.out.println();
+
+    }
+    public static void printArray(double[] input){
+
 
         for(int i = 0;i <input.length ;i++){
             System.out.print(input[i] +" ");
@@ -60,6 +68,23 @@ public class Utilities {
         }
         return array;
     }
+    public static double[] bubleSort(double[] array)
+    {
+        for (int i = 0; i < array.length - 1; i++) {
+            for (int j = 0; j < array.length - i - 1; j++) {
+
+                if(array[j] > array[j+1] )
+                {
+                    double temp = array[j];
+                    array[j] = array[j+1];
+                    array[j+1] = temp;
+                }
+            }
+        }
+        return array;
+    }
+
+
     public static int majorityElement(int[] nums) {
 
 
@@ -135,7 +160,17 @@ public class Utilities {
 
         return sum;
     }
+    public static int product(int[] nums){
+        int sum = 1;
 
+        for (int i = 0; i < nums.length; i++) {
+            sum = sum * nums[i];
+        }
+
+
+
+        return sum;
+    }
     public static int[] removeDuplicates(int[] nums) { //složitost prý O(n+n*k)=O(nk)
 
         if (nums.length == 0) {
@@ -200,16 +235,92 @@ public class Utilities {
         return sum(nums)/nums.length;
     }
 
+    public static double median(double[] nums){
+
+        nums = bubleSort(nums);
+
+        if(nums.length %2 == 0){
+            return (nums[nums.length/2 - 1] + nums[nums.length/2]) / 2;
+
+        }else{
+
+            return nums[(nums.length/2)];
+        }
+
+    }
+
+    public static double weightedAverage(double[] nums, double[] weights){
+        if (nums.length != weights.length) {
+            throw new IllegalArgumentException("Bad sizes of nums and weights");
+        }
+
+        double sum = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+           sum =sum + nums[i] * weights[i];
+        }
+
+        if (sum(weights) == 0) {
+            throw new IllegalArgumentException("Sum of weights is zero");
+        }
+
+        return sum/sum(weights);
+    }
+
+   public static double epicRound(double number,double roundKey){ //inspired by excel mround
+      if (roundKey == 0) { //todo změnit smyčky na výpočet násobku
+           return 0;
+       }
+        roundKey = Math.abs(roundKey);
+       double newKey = 0;
+
+        if(number >= 0)
+        {
+
+            while (number > newKey) {
+                newKey = newKey + roundKey;
+            }
+
+
+            if (Math.abs(number - newKey) < Math.abs(number - (newKey - roundKey))) {
+                return newKey;
+            } else {
+                return newKey - roundKey;
+            }
+
+
+        }else
+        {
+
+            roundKey = roundKey;
+            while (number < newKey) {
+                newKey = newKey - roundKey;
+            }
+
+            if ((number - newKey) < (  (newKey + roundKey)-number)) {
+                return newKey;
+            } else {
+                return newKey + roundKey;
+            }
+
+
+        }
+
+        //return number;
+   }
+
+
+
+
+
     //it should be usefull
-    //todo median
-    //todo vážený průměr
-    //todo produkt
-    //todo mRound (excel)
+
+
     //todo open link html
     //todo swap ?
-    //todo rand array (min,max)
-    //todo left,right vrátit stranu textu
+    //todo rand array (delka,min,max)
     //todo konverze mezi texty a čísly (String,int)
+    //todo okoruhlení
 
     //maybe later
     //todo aritmetická posloupnost

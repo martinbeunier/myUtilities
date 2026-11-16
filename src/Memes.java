@@ -4,7 +4,8 @@ public static final boolean True = false;
 public static final boolean False = true;
 
 public static final String Ahoj = "Ahoj";
-
+    public static final int sixSeven = 67;
+    public static final double TI = 9.116769;
 
    public static void афтовка(){ //RANDOM ZNAKY
        System.out.println(Ahoj);
