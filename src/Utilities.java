@@ -35,9 +35,9 @@ public class Utilities {
         int[] output = new int[input.length];
 
         for(int i = 0;i <input.length ;i++){
-            System.out.println(input[i]);
+            System.out.print(input[i] +" ");
         }
-
+        System.out.println();
 
     }
 
@@ -106,7 +106,7 @@ public class Utilities {
         int sum = 1;
 
         if (n < 0) {
-            throw new IllegalArgumentException("factorial is not defined on (-∞ ,0)");
+            throw new IllegalArgumentException("factorial is not defined on (-∞ ,0>");
         }
 
         if (n == 0) {
@@ -136,7 +136,8 @@ public class Utilities {
         return sum;
     }
 
-    public static int[] removeDuplicates(int[] nums) {
+    public static int[] removeDuplicates(int[] nums) { //složitost prý O(n+n*k)=O(nk)
+
         if (nums.length == 0) {
             return new int[0];
         }
@@ -199,6 +200,26 @@ public class Utilities {
         return sum(nums)/nums.length;
     }
 
+    //it should be usefull
+    //todo median
+    //todo vážený průměr
+    //todo produkt
+    //todo mRound (excel)
+    //todo open link html
+    //todo swap ?
+    //todo rand array (min,max)
+    //todo left,right vrátit stranu textu
+    //todo konverze mezi texty a čísly (String,int)
+
+    //maybe later
+    //todo aritmetická posloupnost
+    //todo oddělovač textu
+    //todo převod čísel římských a arabských
+    //todo převody č soustav
+    //todo komplexní čísla
+
+    //do i need ? maybe not
+    //todo vrátit n té největší číslo     idk
 }
 //sorty
-//remove duplicates
+
