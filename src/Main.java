@@ -1,3 +1,5 @@
+import static java.util.Collections.swap;
+
 public class Main{
     public static void main(String[] args) {
 
@@ -108,6 +110,9 @@ public class Main{
         System.out.println();
         System.out.println(Utilities.epicRound(0.3, 0.1));                // 0.3
         System.out.println(Utilities.epicRound(Double.MAX_VALUE, 0.1));   // extrémní případ
+
+        System.out.println(Utilities.placesRound(0.9452,1));
+
 
 
     }

@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.HashSet;
 
 public class Utilities {
@@ -267,25 +269,37 @@ public class Utilities {
         return sum/sum(weights);
     }
 
+    private static double roundClean(double number) {
+       /* return BigDecimal.valueOf(number)
+                .setScale(12, RoundingMode.HALF_UP)
+                .doubleValue();*/
+        return ((double)((int)(number * 10000000))/10000000);
+    }
+
    public static double epicRound(double number,double roundKey){ //inspired by excel mround
       if (roundKey == 0) { //todo změnit smyčky na výpočet násobku
            return 0;
        }
+
         roundKey = Math.abs(roundKey);
        double newKey = 0;
-
+       int iterationsMaximum = 2000000000; //2 miliarda
+       int i = 0;
         if(number >= 0)
         {
 
-            while (number > newKey) {
+            while (number > newKey && i < iterationsMaximum) {
                 newKey = newKey + roundKey;
+                i++;
             }
+
+            if(i>=2000000000)return number;
 
 
             if (Math.abs(number - newKey) < Math.abs(number - (newKey - roundKey))) {
-                return newKey;
+                return roundClean(newKey);
             } else {
-                return newKey - roundKey;
+                return roundClean(newKey - roundKey);
             }
 
 
@@ -293,14 +307,17 @@ public class Utilities {
         {
 
             roundKey = roundKey;
-            while (number < newKey) {
+            while (number < newKey && i < iterationsMaximum) {
                 newKey = newKey - roundKey;
+                i++;
             }
 
+            if(i>=2000000000)return number;
+
             if ((number - newKey) < (  (newKey + roundKey)-number)) {
-                return newKey;
+                return roundClean(newKey);
             } else {
-                return newKey + roundKey;
+                return roundClean(newKey + roundKey);
             }
 
 
@@ -308,6 +325,11 @@ public class Utilities {
 
         //return number;
    }
+    public static double placesRound(double number, int decimalPlaces) {
+        return epicRound(number, Math.pow(10, -decimalPlaces));
+
+    }
+
 
 
 
@@ -317,10 +339,9 @@ public class Utilities {
 
 
     //todo open link html
-    //todo swap ?
     //todo rand array (delka,min,max)
     //todo konverze mezi texty a čísly (String,int)
-    //todo okoruhlení
+    //todo okrouhlení
 
     //maybe later
     //todo aritmetická posloupnost
