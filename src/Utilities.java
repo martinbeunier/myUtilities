@@ -269,65 +269,57 @@ public class Utilities {
         return sum/sum(weights);
     }
 
-    private static double roundClean(double number) {
-       /* return BigDecimal.valueOf(number)
-                .setScale(12, RoundingMode.HALF_UP)
-                .doubleValue();*/
-        return ((double)((int)(number * 10000000))/10000000);
-    }
 
-   public static double epicRound(double number,double roundKey){ //inspired by excel mround
-      if (roundKey == 0) { //todo změnit smyčky na výpočet násobku
-           return 0;
-       }
+    public static int[] rotateArray(int[] array, int shift ){
+        if (array.length == 0) return new int[0];
 
-        roundKey = Math.abs(roundKey);
-       double newKey = 0;
-       int iterationsMaximum = 2000000000; //2 miliarda
-       int i = 0;
-        if(number >= 0)
-        {
+        int[] export =copyArray(array);
+        int[] export2 = new int[array.length];
+        if(shift % export.length == 0){return export;} //násobek
 
-            while (number > newKey && i < iterationsMaximum) {
-                newKey = newKey + roundKey;
-                i++;
+        if(export.length%2 == 0) { //polovina sudá velikost pole
+            if (shift % (export.length / 2) == 0) {
+                for (int i = 0; i < export.length / 2; i++)
+                {
+                    int temp = export[i];
+                    export[i] = export[i + array.length / 2];
+                    export[i + export.length / 2] = temp;
+                }
+
+                return export;
             }
-
-            if(i>=2000000000)return number;
-
-
-            if (Math.abs(number - newKey) < Math.abs(number - (newKey - roundKey))) {
-                return roundClean(newKey);
-            } else {
-                return roundClean(newKey - roundKey);
-            }
-
-
-        }else
-        {
-
-            roundKey = roundKey;
-            while (number < newKey && i < iterationsMaximum) {
-                newKey = newKey - roundKey;
-                i++;
-            }
-
-            if(i>=2000000000)return number;
-
-            if ((number - newKey) < (  (newKey + roundKey)-number)) {
-                return roundClean(newKey);
-            } else {
-                return roundClean(newKey + roundKey);
-            }
-
-
         }
 
-        //return number;
-   }
-    public static double placesRound(double number, int decimalPlaces) {
-        return epicRound(number, Math.pow(10, -decimalPlaces));
 
+        if(shift>0){ //pozitivní posun
+        for (int i = 0; i < export.length; i++)
+        {
+            export2[(i+shift) % export.length] = export[i];
+        }
+
+        }else //negativní posun //todo opravit
+        {
+            int multiplyer = 1;
+            for (int i = 0; i < export.length; i++)
+            {
+
+                if(true){
+                    if(shift+multiplyer*export.length-i % export.length <0){
+                         multiplyer ++;
+                    }
+                    export2[shift+multiplyer*export.length-i ] = export[i];
+                   // printArray(export2);
+                }else{
+                   // export2[ ] = export[i];
+                  //  printArray(export2);
+                }
+
+            }
+        }
+
+
+
+        return export2;
     }
 
 

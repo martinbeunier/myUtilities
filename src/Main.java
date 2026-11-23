@@ -76,44 +76,64 @@ public class Main{
         System.out.println(Useless.left(text,2));
         System.out.println(Useless.right(text,3));
 
-        System.out.println(Utilities.epicRound(93,16));
-        System.out.println(Utilities.epicRound(85,16));
-        System.out.println(Utilities.epicRound(-93,16));
-        System.out.println(Utilities.epicRound(-85,16));
+        System.out.println(Round.epicRound(93,16));
+        System.out.println(Round.epicRound(85,16));
+        System.out.println(Round.epicRound(-93,16));
+        System.out.println(Round.epicRound(-85,16));
         System.out.println();
-        System.out.println(Utilities.epicRound(-85,0));
+        System.out.println(Round.epicRound(-85,0));
         System.out.println();
-        System.out.println(Utilities.epicRound(93.5,16));
-        System.out.println(Utilities.epicRound(85.3,16));
-        System.out.println(Utilities.epicRound(-93.5,16));
-        System.out.println(Utilities.epicRound(-85.3,16));
+        System.out.println(Round.epicRound(93.5,16));
+        System.out.println(Round.epicRound(85.3,16));
+        System.out.println(Round.epicRound(-93.5,16));
+        System.out.println(Round.epicRound(-85.3,16));
         System.out.println();
-        System.out.println(Utilities.epicRound(93.5,0.25));
-        System.out.println(Utilities.epicRound(85.3,0.25));
-        System.out.println(Utilities.epicRound(-93.5,0.25));
-        System.out.println(Utilities.epicRound(-85.3,0.25));
+        System.out.println(Round.epicRound(93.5,0.25));
+        System.out.println(Round.epicRound(85.3,0.25));
+        System.out.println(Round.epicRound(-93.5,0.25));
+        System.out.println(Round.epicRound(-85.3,0.25));
         System.out.println();
-        System.out.println(Utilities.epicRound(12, 5));                  // 10
-        System.out.println(Utilities.epicRound(13, 5));                  // 15
+        System.out.println(Round.epicRound(12, 5));                  // 10
+        System.out.println(Round.epicRound(13, 5));                  // 15
         System.out.println();
-        System.out.println(Utilities.epicRound(-12, 5));                 // -10
-        System.out.println(Utilities.epicRound(-13, 5));                 // -15
+        System.out.println(Round.epicRound(-12, 5));                 // -10
+        System.out.println(Round.epicRound(-13, 5));                 // -15
         System.out.println();
-        System.out.println(Utilities.epicRound(0, 5));                   // 0
-        System.out.println(Utilities.epicRound(5, 5));                   // 5
+        System.out.println(Round.epicRound(0, 5));                   // 0
+        System.out.println(Round.epicRound(5, 5));                   // 5
         System.out.println();
-        System.out.println(Utilities.epicRound(2.5, 5));                 // 0 nebo 5
-        System.out.println(Utilities.epicRound(-2.5, 5));                // -5 nebo 0
+        System.out.println(Round.epicRound(2.5, 5));                 // 0 nebo 5
+        System.out.println(Round.epicRound(-2.5, 5));                // -5 nebo 0
         System.out.println();
-        System.out.println(Utilities.epicRound(5, 0));                   // 0 (podle tvé implementace)
-        System.out.println(Utilities.epicRound(5, -2));                  // 6
+        System.out.println(Round.epicRound(5, 0));                   // 0 (podle tvé implementace)
+        System.out.println(Round.epicRound(5, -2));                  // 6
         System.out.println();
-        System.out.println(Utilities.epicRound(0.3, 0.1));                // 0.3
-        System.out.println(Utilities.epicRound(Double.MAX_VALUE, 0.1));   // extrémní případ
+        System.out.println(Round.epicRound(0.3, 0.1));                // 0.3
+        System.out.println(Round.epicRound(Double.MAX_VALUE, 0.1));   // extrémní případ
 
-        System.out.println(Utilities.placesRound(0.9452,1));
+        System.out.println(Round.placesRound(0.9452,1));
+        System.out.println(Round.epicRound((double)1/3,0.0001));
+        System.out.println(Round.epicRound(595.62,70));
 
 
+        int[] myNumbers6 = {1,2,3,4,5,6,7,8};
+        int[] myNumbers7 = {1,2,3,4,5,6,7,8,9};
+        System.out.println("array");
+        Utilities.printArray(myNumbers6);
+        System.out.println("násobky");
+        Utilities.printArray(Utilities.rotateArray(myNumbers6,8));
+        Utilities.printArray(Utilities.rotateArray(myNumbers6,16));
+        Utilities.printArray(Utilities.rotateArray(myNumbers6,-16));
+        Utilities.printArray(Utilities.rotateArray(myNumbers6,0));
+        System.out.println("polovina");
+        Utilities.printArray(Utilities.rotateArray(myNumbers6,4));
+        Utilities.printArray(Utilities.rotateArray(myNumbers6,-4));
+        //Utilities.printArray(myNumbers6);
+        System.out.println("liché pole");
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,4));
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,20));
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,-1)); //todo opravit
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,-10)); //todo opravit
 
     }
 

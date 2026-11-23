@@ -72,6 +72,28 @@ public static double[][]copyMatrix(double[][] matrix) {
         return export;
     }
 
+    public static int[][]multiply(int[][] a ,int[][] b){
+
+        if (getColumnsCount(a) != getRowsCount(b)) {
+            throw new IllegalArgumentException("Bad sizes of matrices");
+        }
+
+
+        int[][] export = new int[getRowsCount(a)][getColumnsCount(b)]  ;
+
+        for (int row = 0; row < getRowsCount(a) ; row++) {
+            for (int col = 0; col < getColumnsCount(b) ; col++) {
+
+
+                for (int i = 0; i < getColumnsCount(a); i++) {
+                    export[row][col] = export[row][col] + a[row][i] * b[i][col];
+                }
+
+            }
+        }
+        return export;
+    }
+
     public static double[][]add(double[][] a ,double[][] b){
 
 
@@ -174,11 +196,10 @@ public static double[][]copyMatrix(double[][] matrix) {
 
 
 
-
-
-
         return multiply(newV,a);
     }
+
+
 
     /**
      * A * v
@@ -208,6 +229,16 @@ public static double[][]copyMatrix(double[][] matrix) {
         return multiply(a,newV);
     }
 
+    public static double[] multiplyVAexact(double[][] a, double[] v) {
+
+        if (v.length != a.length) {
+            throw new IllegalArgumentException("Bad sizes of matrix and vector");
+        }
+
+        double[][] result = multiply(new double[][]{v}, a);
+
+        return result[0];
+    }
     //endregion
 
 
@@ -341,6 +372,32 @@ public static double[][]copyMatrix(double[][] matrix) {
         for (int i = 0; i < size; i++) {
             export[i][i] = 1;
         }
+        return export;
+    }
+
+    public static double[] convertToVector(double[][] matrix){
+
+        if(matrix.length == 0){
+            throw new IllegalArgumentException("Matrix must not be empty");
+        }
+        if(matrix.length > 1 && matrix[0].length > 1){
+            throw new IllegalArgumentException("Matrix mustn´t have sizes n*m ");
+        }
+        double[] export;
+
+        if(matrix[0].length > 1){
+            export = matrix[0];
+
+
+        }else{
+            export = new double[matrix.length];
+            for (int i = 0; i < matrix.length; i++) {
+                export[i] = matrix[i][0];
+            }
+
+
+        }
+
         return export;
     }
 
