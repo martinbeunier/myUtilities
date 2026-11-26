@@ -1,8 +1,393 @@
+import com.sun.jdi.VoidType;
+
 import static java.util.Collections.swap;
 
 public class Main{
     public static void main(String[] args) {
 
+
+
+
+
+      //  matrixTest();
+       // statisticsTest();
+      //  textTest();
+       // epicRoundTest();
+       // rotateTest();
+
+
+        /*
+        System.out.println(Round.roundClean2(Math.PI)); // vypsat celé
+        System.out.println(Round.roundClean2(0.1/3.0)); // vpysat všechny 3
+        System.out.println(Round.roundClean2(0.33333333331));  // vymazat 1
+        System.out.println(Round.roundClean2(0.3333999999));  // zaokrouhlit na 0.3334
+*/
+
+
+        /*
+        System.out.println("Treshold mode test:");
+        System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //3
+        System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,Round.defaultTreshold)); //2.5
+        System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,Round.defaultTreshold)); //2
+
+
+        System.out.println(Round.ultimateRound(0.3,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,30)); //1
+        System.out.println(Round.ultimateRound(0.3,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,30)); //0.3
+        System.out.println(Round.ultimateRound(0.3,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,30)); // 0
+
+        System.out.println(Round.ultimateRound(-2.5,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //-2
+        System.out.println(Round.ultimateRound(-2.5,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,Round.defaultTreshold)); //-2.5
+        System.out.println(Round.ultimateRound(-2.5,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,Round.defaultTreshold)); //-3
+
+
+        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,30)); //0
+        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,30)); //-0.3
+        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,30)); // -1*/
+        testUltimateRound();
+    }
+
+    public static void testUltimateRound() {
+        System.out.println("Ai trasholdMode stay , roundKey 10,direction up and down");
+        double roundKey = 10;
+      //  double treshold = 20;
+
+        double[][] tests = {
+                {12, 10},
+                {16, 20},
+                {14.9, 10},
+                {15, 15},
+                {-12, -10},
+                {-16, -20},
+                {-14.9, -10},
+                {-15, -15},
+                {0, 0}
+        };
+
+        for (double[] test : tests) {
+
+            double result = Round.ultimateRound(
+                    test[0],
+                    RoundDirection.UpAndDown,
+                    TresholdMode.Stay,
+                    roundKey,
+                    Round.defaultTreshold
+            );
+/*
+            System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );*/
+        }
+
+        System.out.println("plus infinity - ceil");
+      //  double roundKey2 = 10;
+          //double treshold2 = 20;
+
+        double[][] tests2 = {
+                // Kladná čísla
+                {0.1, 1},
+                {0.3, 1},
+                {0.5, 1},
+                {0.9, 1},
+                {1.1, 2},
+                {1.5, 2},
+                {1.9, 2},
+                {2.01, 3},
+                {2.99, 3},
+
+                // Záporná čísla
+                {-0.1, 0},
+                {-0.3, 0},
+                {-0.5, 0},
+                {-0.9, 0},
+                {-1.1, -1},
+                {-1.5, -1},
+                {-1.9, -1},
+                {-2.01, -2},
+                {-2.99, -2},
+
+                // Celá čísla
+                {0, 0},
+                {1, 1},
+                {-1, -1},
+                {10, 10},
+                {-10, -10},
+
+                // Velká a malá čísla
+                {100.01, 101},
+                {-100.01, -100},
+                {0.001, 1},
+                {-0.001, 0}
+
+        };
+
+        for (double[] test : tests2) {
+
+            double result = (Round.ultimateRound(test[0],RoundDirection.PlusInfinity,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //3
+
+/*
+           System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );*/
+        }
+
+        System.out.println("minus infinity - floor");
+
+        double[][] tests3 = {
+                // Kladná čísla
+                {0.1, 0},
+                {0.3, 0},
+                {0.5, 0},
+                {0.9, 0},
+                {1.1, 1},
+                {1.5, 1},
+                {1.9, 1},
+                {2.01, 2},
+                {2.99, 2},
+
+                // Záporná čísla
+                {-0.1, -1},
+                {-0.3, -1},
+                {-0.5, -1},
+                {-0.9, -1},
+                {-1.1, -2},
+                {-1.5, -2},
+                {-1.9, -2},
+                {-2.01, -3},
+                {-2.99, -3},
+
+                // Celá čísla
+                {0, 0},
+                {1, 1},
+                {-1, -1},
+                {10, 10},
+                {-10, -10},
+
+                // Velká a malá čísla
+                {100.01, 100},
+                {-100.01, -101},
+                {0.001, 0},
+                {-0.001, -1}
+        };
+
+        for (double[] test : tests3) {
+
+            double result = Round.ultimateRound(
+                    test[0],
+                    RoundDirection.MinusInfinity,
+                    TresholdMode.Up,
+                    Round.defaultRoundKey,
+                    Round.defaultTreshold
+            );
+/*
+            System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );*/
+        }
+
+        System.out.println("ToZero - down");
+
+        double[][] tests4 = {
+                // Kladná čísla
+                {0.1, 0},
+                {0.3, 0},
+                {0.5, 0},
+                {0.9, 0},
+                {1.1, 1},
+                {1.5, 1},
+                {1.9, 1},
+                {2.01, 2},
+                {2.99, 2},
+
+                // Záporná čísla
+                {-0.1, 0},
+                {-0.3, 0},
+                {-0.5, 0},
+                {-0.9, 0},
+                {-1.1, -1},
+                {-1.5, -1},
+                {-1.9, -1},
+                {-2.01, -2},
+                {-2.99, -2},
+
+                // Celá čísla
+                {0, 0},
+                {1, 1},
+                {-1, -1},
+                {10, 10},
+                {-10, -10},
+
+                // Velká a malá čísla
+                {100.01, 100},
+                {-100.01, -100},
+                {0.001, 0},
+                {-0.001, 0},
+
+                // Přesné násobky
+                {2.0, 2},
+                {-2.0, -2},
+                {5.0, 5},
+                {-5.0, -5}
+        };
+
+        for (double[] test : tests4) {
+
+            double result = Round.ultimateRound(
+                    test[0],
+                    RoundDirection.ToZero,
+                    TresholdMode.Down,
+                    Round.defaultRoundKey,
+                    Round.defaultTreshold
+            );
+
+    /*        System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );*/
+        }
+
+
+        System.out.println("from zero - up");
+
+        double[][] tests5 = {
+                // Kladná čísla
+                {0.1, 1},
+                {0.3, 1},
+                {0.5, 1},
+                {0.9, 1},
+                {1.1, 2},
+                {1.5, 2},
+                {1.9, 2},
+                {2.01, 3},
+                {2.99, 3},
+
+                // Záporná čísla
+                {-0.1, -1},
+                {-0.3, -1},
+                {-0.5, -1},
+                {-0.9, -1},
+                {-1.1, -2},
+                {-1.5, -2},
+                {-1.9, -2},
+                {-2.01, -3},
+                {-2.99, -3},
+
+                // Celá čísla
+                {0, 0},
+                {1, 1},
+                {-1, -1},
+                {10, 10},
+                {-10, -10},
+
+                // Velká a malá čísla
+                {100.01, 101},
+                {-100.01, -101},
+                {0.001, 1},
+                {-0.001, -1},
+
+                // Přesné násobky
+                {2.0, 2},
+                {-2.0, -2},
+                {5.0, 5},
+                {-5.0, -5}
+        };
+
+        for (double[] test : tests5) {
+
+            double result = Round.ultimateRound(
+                    test[0],
+                    RoundDirection.FromZero,
+                    TresholdMode.Down,
+                    Round.defaultRoundKey,
+                    Round.defaultTreshold
+            );
+
+      /*      System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );*/
+        }
+
+        System.out.println("universal round tests");
+
+        double[][] tests6 = {
+                // roundKey = 2, treshold = 70
+                {0.5, 0, 2, 70},
+                {1.3, 0, 2, 70}, //fail
+                {1.4, 2, 2, 70},
+                {1.5, 2, 2, 70},
+                {-1.3, 0, 2, 70}, //fail
+                {-1.4, 0, 2, 70},
+                {-1.5, -2, 2, 70},
+
+                // roundKey = 5, treshold = 20
+                {0.9, 0, 5, 20},
+                {1, 5, 5, 20},
+                {1.1, 5, 5, 20}, //fail
+                {4, 5, 5, 20},
+                {-0.9, 0, 5, 20},
+                {-1, 0, 5, 20},
+                {-1.1, -5, 5, 20}, //fail
+
+                // roundKey = 0.5, treshold = 70
+                {0.2, 0, 0.5, 70},
+                {0.35, 0.5, 0.5, 70},
+                {0.4, 0.5, 0.5, 70},
+                {-0.2, 0, 0.5, 70},
+                {-0.35, 0, 0.5, 70},
+                {-0.4, -0.5, 0.5, 70},
+
+                // roundKey = 0.1, treshold = 30
+                {0.02, 0, 0.1, 30},
+                {0.03, 0.1, 0.1, 30},
+                {0.04, 0.1, 0.1, 30},
+                {-0.02, 0, 0.1, 30},
+                {-0.03, 0, 0.1, 30},
+                {-0.04, -0.1, 0.1, 30},
+
+                // roundKey = 100, treshold = 75
+                {74, 0, 100, 75},
+                {75, 100, 100, 75},
+                {76, 100, 100, 75},
+                {-74, 0, 100, 75},
+                {-75, 0, 100, 75},
+                {-76, -100, 100, 75}
+        };
+
+        for (double[] test : tests6) {
+
+            double result = Round.ultimateRound(
+                    test[0],
+                    RoundDirection.UpAndDown,
+                    TresholdMode.Up,
+                    test[2],
+                    test[3]
+            );
+
+            System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );
+        }
+
+
+
+    }
+    public static void matrixTest() {
         double[][] myNumbers = { {1, 2, 3}, {4, 5, 6},{7, 8, 9} };//
         double[][] mask = { {1, 2}, {3, 4},{5,6}};//
         double[][] mask2 = { {1, 2, 3}, {4, 5, 6},{7, 8, 9} };//
@@ -36,14 +421,14 @@ public class Main{
         double[] vector2 = {1,2};
         //{1, 2}, {3, 4},{5,6}};
         Matrix.printMatrix(Matrix.multiplyVA(mask,vector));
-       // Matrix.printMatrix(Matrix.multiplyAV(mask,vector));
-       // Matrix.printMatrix(Matrix.multiplyVA(mask,vector2));
+        // Matrix.printMatrix(Matrix.multiplyAV(mask,vector));
+        // Matrix.printMatrix(Matrix.multiplyVA(mask,vector2));
         Matrix.printMatrix(Matrix.multiplyAV(mask,vector2));
 
         System.out.println(Utilities.factorial(5));
         System.out.println(Useless.fibonaci(10));
 
-      //  double[][] myNumbers2 = { {1, 2, 3,4} ,{5,6,7,8}, {9,10,11,12} ,{13,14,15,16}};
+        //  double[][] myNumbers2 = { {1, 2, 3,4} ,{5,6,7,8}, {9,10,11,12} ,{13,14,15,16}};
         double[][] myNumbers2 = {
                 {2, 1, 3, 0},                {1, 3, 0, 2},                {0, 2, 4, 1},                {3, 0, 1, 5}
         };
@@ -56,9 +441,10 @@ public class Main{
                 { 3,  0,  1,  5,  2},
                 { 1,  4,  2,  3,  6}
         };
-       //
+        //
         System.out.println(Matrix.determinant(myNumbers3));
-
+    }
+    public static void statisticsTest() {
         int[] myNumbers4 = {2,3,2,1,3,4,5,6,8};
         double[] myNumbers5 = {2,3,2,1,3,4,5,6,8};
         System.out.println(Utilities.nextMin(myNumbers4,5));
@@ -71,11 +457,14 @@ public class Main{
         System.out.println(Utilities.product(myNumbers4));
 
         System.out.println(Utilities.weightedAverage(myNumbers5,myNumbers5));
+    }
 
+    public static void textTest() {
         String text = "Ahojk";
-        System.out.println(Useless.left(text,2));
-        System.out.println(Useless.right(text,3));
-
+        System.out.println(Useless.left(text, 2));
+        System.out.println(Useless.right(text, 3));
+    }
+    public static void epicRoundTest(){
         System.out.println(Round.epicRound(93,16));
         System.out.println(Round.epicRound(85,16));
         System.out.println(Round.epicRound(-93,16));
@@ -116,6 +505,117 @@ public class Main{
         System.out.println(Round.epicRound(595.62,70));
 
 
+        System.out.println("epic round - MROUND");
+
+        double[][] tests7 = {
+                // roundKey = 1
+                {0.1, 0, 1},
+                {0.3, 0, 1},
+                {0.49, 0, 1},
+                {0.5, 0, 1},
+                {0.7, 1, 1},
+                {1.1, 1, 1},
+                {1.5, 1, 1},
+                {2.5, 2, 1},
+
+                // Záporná čísla
+                {-0.1, 0, 1},
+                {-0.3, 0, 1},
+                {-0.49, 0, 1},
+                {-0.5, 0, 1},
+                {-0.7, -1, 1},
+                {-1.1, -1, 1},
+                {-1.5, -1, 1},
+                {-2.5, -2, 1},
+
+                // roundKey = 2
+                {0.7, 0, 2},
+                {1.1, 2, 2},
+                {1.9, 2, 2},
+                {2.9, 2, 2},
+                {3.0, 2, 2},
+                {3.1, 4, 2},
+                {4.9, 4, 2},
+                {5.0, 4, 2},
+                {5.1, 6, 2},
+
+                // Záporná čísla roundKey = 2
+                {-0.7, 0, 2},
+                {-1.1, -2, 2},
+                {-1.9, -2, 2},
+                {-2.9, -2, 2},
+                {-3.0, -2, 2},
+                {-3.1, -4, 2},
+                {-4.9, -4, 2},
+                {-5.0, -4, 2},
+                {-5.1, -6, 2},
+
+                // roundKey = 5
+                {1, 0, 5},
+                {2.4, 0, 5},
+                {2.5, 0, 5},
+                {3, 5, 5},
+                {7.4, 5, 5},
+                {7.5, 5, 5},
+                {12.5, 10, 5},
+
+                // Záporná čísla roundKey = 5
+                {-1, 0, 5},
+                {-2.4, 0, 5},
+                {-2.5, 0, 5},
+                {-3, -5, 5},
+                {-7.4, -5, 5},
+                {-7.5, -5, 5},
+                {-12.5, -10, 5},
+
+                // roundKey = 0.5
+                {0.1, 0, 0.5},
+                {0.24, 0, 0.5},
+                {0.25, 0, 0.5},
+                {0.3, 0.5, 0.5},
+                {0.74, 0.5, 0.5},
+                {0.75, 0.5, 0.5},
+                {-0.25, 0, 0.5},
+                {-0.75, -0.5, 0.5},
+
+                // roundKey = 10
+                {4, 0, 10},
+                {5, 0, 10},
+                {14, 10, 10},
+                {15, 10, 10},
+                {24, 20, 10},
+                {25, 20, 10},
+                {-5, 0, 10},
+                {-15, -10, 10},
+                {-25, -20, 10},
+
+                // Celá čísla
+                {0, 0, 1},
+                {10, 10, 1},
+                {-10, -10, 1},
+                {100, 100, 10},
+                {-100, -100, 10},
+
+                // Záporný roundKey
+                {4, 5, -5},
+                {-4, -5, -5}
+        };
+
+        for (double[] test : tests7) {
+
+            double result = Round.epicRound(test[0], test[2]);
+
+            System.out.println(
+                    "Input: " + test[0] +
+                            " | Expected: " + test[1] +
+                            " | Result: " + result +
+                            " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
+            );
+        }
+
+    }
+
+    public static void rotateTest(){
         int[] myNumbers6 = {1,2,3,4,5,6,7,8};
         int[] myNumbers7 = {1,2,3,4,5,6,7,8,9};
         System.out.println("array");
@@ -132,9 +632,9 @@ public class Main{
         System.out.println("liché pole");
         Utilities.printArray(Utilities.rotateArray(myNumbers7,4));
         Utilities.printArray(Utilities.rotateArray(myNumbers7,20));
-        Utilities.printArray(Utilities.rotateArray(myNumbers7,-1)); //todo opravit
-        Utilities.printArray(Utilities.rotateArray(myNumbers7,-10)); //todo opravit
-
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,-3)); //todo opravit
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,-12)); //todo opravit
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,21)); //todo opravit
     }
 
 }

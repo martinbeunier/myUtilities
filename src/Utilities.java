@@ -1,5 +1,3 @@
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.HashSet;
 
 public class Utilities {
@@ -85,6 +83,22 @@ public class Utilities {
         }
         return array;
     }
+
+    public static int[] OpSort(int[] array)
+    {
+        /*
+        switch
+        select sort
+        merge sort
+        radix sort
+
+        */
+        return array;
+    }
+
+public static double reverseMultiply(double number,double operator){ //todo idk
+        return 0.0;
+}
 
 
     public static int majorityElement(int[] nums) {
@@ -299,20 +313,25 @@ public class Utilities {
 
         }else //negativní posun //todo opravit
         {
-            int multiplyer = 1;
+
+            shift = shift % export.length;
+
+
+
+            int j = 1;
+            int k = 1;
+
+          //  System.out.println("pole :");
             for (int i = 0; i < export.length; i++)
             {
 
-                if(true){
-                    if(shift+multiplyer*export.length-i % export.length <0){
-                         multiplyer ++;
-                    }
-                    export2[shift+multiplyer*export.length-i ] = export[i];
-                   // printArray(export2);
-                }else{
-                   // export2[ ] = export[i];
-                  //  printArray(export2);
-                }
+
+
+                    if(j*export.length-1-i+shift < 0){j++;}
+                    if(k*export.length-1-i<0){k++;}
+                    export2[(j * export.length)-1-i+shift ] = export[(k* export.length)-1-i +((-1+k )*shift)];
+                //    printArray(export2);
+
 
             }
         }

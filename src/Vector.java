@@ -59,6 +59,7 @@ public class Vector {
         return Math.sqrt(   multiply(v,v));
     }
 
+
     public static double largeness(double[] v) { //  |v||
         return    multiply(v,v);
     }
