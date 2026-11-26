@@ -164,11 +164,12 @@ public static final double defaultTreshold = 50;
             return 0;
         }
 
+        number = roundClean(number);
         roundKey = Math.abs(roundKey);
         double newKey = 0;
         int iterationsMaximum = 2000000000; //2 miliarda
         int i = 0;
-
+        double boundary = 0;
 
         if(number > 0) {
 
@@ -176,53 +177,59 @@ public static final double defaultTreshold = 50;
                 newKey = newKey + roundKey;
                 i++;
             }
+            boundary = roundClean(newKey - roundKey + roundKey * treshold / 100);
         }else
         {
+
             while (number < newKey && i < iterationsMaximum) {
                 newKey = newKey - roundKey;
                 i++;
             }
+            boundary = roundClean(newKey + roundKey - roundKey * treshold / 100);
         }
-     //   System.out.println("new key : " + newKey + "key : "+ roundKey);
+    // System.out.println("new key : " + newKey + " key : "+ roundKey + " boundary : " + boundary);
 
         if(i>=2000000000)return number;
+
 
         switch(roundDirection) {
             case UpAndDown:
             if (number > 0) {
+
                // System.out.println(newKey - roundKey + roundKey * treshold / 100 + " " + number);
-                if (number == newKey - roundKey + roundKey * treshold / 100) { //pridat nasobek
+
+                if (number == boundary) { //pridat nasobek
 
                     switch (tresholdMode) {
                         case Up:
-                            return newKey;
+                            return roundClean(newKey);
 
                         case Stay:
 
-                            return number;
+                            return roundClean( number);
                         case Down:
-                            return newKey - roundKey;
+                            return roundClean(newKey - roundKey);
                     }
                 }
             } else {
              //   System.out.println(newKey + roundKey - roundKey * treshold / 100 + " " + number);
-                if (number == newKey + roundKey - roundKey * treshold / 100) { //pridat nasobek
+                if (number == boundary) { //pridat nasobek
 
                     switch (tresholdMode) {
                         case Up:
-                            return newKey + roundKey;
+                            return roundClean(newKey + roundKey);
 
                         case Stay:
 
-                            return number;
+                            return roundClean(number);
                         case Down:
-                            return newKey;
+                            return roundClean(newKey);
                     }
                 }
             }
                 if(number > 0)
                 {
-                    if (Math.abs(number - newKey) < Math.abs(number - (newKey - roundKey))) {
+                    if (number  > boundary) {
                         return roundClean(newKey);
                     } else {
                         return roundClean(newKey - roundKey);
@@ -230,7 +237,7 @@ public static final double defaultTreshold = 50;
                 }
                 else
                 {
-                    if ((number - newKey) <  ((newKey + roundKey) -number)) {
+                    if (number <  boundary) {
                         return roundClean(newKey);
                     } else {
                         return roundClean(newKey + roundKey);

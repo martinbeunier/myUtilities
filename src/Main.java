@@ -14,7 +14,7 @@ public class Main{
       //  textTest();
        // epicRoundTest();
        // rotateTest();
-
+        testUltimateRound();
 
         /*
         System.out.println(Round.roundClean2(Math.PI)); // vypsat celé
@@ -24,7 +24,12 @@ public class Main{
 */
 
 
-        /*
+
+
+
+    }
+
+    public static void testUltimateRound() {
         System.out.println("Treshold mode test:");
         System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //3
         System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,Round.defaultTreshold)); //2.5
@@ -42,14 +47,11 @@ public class Main{
 
         System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,30)); //0
         System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,30)); //-0.3
-        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,30)); // -1*/
-        testUltimateRound();
-    }
+        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,30)); // -1
 
-    public static void testUltimateRound() {
         System.out.println("Ai trasholdMode stay , roundKey 10,direction up and down");
         double roundKey = 10;
-      //  double treshold = 20;
+
 
         double[][] tests = {
                 {12, 10},
@@ -72,18 +74,17 @@ public class Main{
                     roundKey,
                     Round.defaultTreshold
             );
-/*
+
             System.out.println(
                     "Input: " + test[0] +
                             " | Expected: " + test[1] +
                             " | Result: " + result +
                             " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
-            );*/
+            );
         }
 
         System.out.println("plus infinity - ceil");
-      //  double roundKey2 = 10;
-          //double treshold2 = 20;
+
 
         double[][] tests2 = {
                 // Kladná čísla
@@ -127,13 +128,13 @@ public class Main{
 
             double result = (Round.ultimateRound(test[0],RoundDirection.PlusInfinity,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //3
 
-/*
+
            System.out.println(
                     "Input: " + test[0] +
                             " | Expected: " + test[1] +
                             " | Result: " + result +
                             " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
-            );*/
+            );
         }
 
         System.out.println("minus infinity - floor");
@@ -184,13 +185,13 @@ public class Main{
                     Round.defaultRoundKey,
                     Round.defaultTreshold
             );
-/*
+
             System.out.println(
                     "Input: " + test[0] +
                             " | Expected: " + test[1] +
                             " | Result: " + result +
                             " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
-            );*/
+            );
         }
 
         System.out.println("ToZero - down");
@@ -248,12 +249,12 @@ public class Main{
                     Round.defaultTreshold
             );
 
-    /*        System.out.println(
+            System.out.println(
                     "Input: " + test[0] +
                             " | Expected: " + test[1] +
                             " | Result: " + result +
                             " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
-            );*/
+            );
         }
 
 
@@ -312,12 +313,12 @@ public class Main{
                     Round.defaultTreshold
             );
 
-      /*      System.out.println(
+            System.out.println(
                     "Input: " + test[0] +
                             " | Expected: " + test[1] +
                             " | Result: " + result +
                             " | " + (Math.abs(result - test[1]) < 0.000001 ? "OK" : "FAIL")
-            );*/
+            );
         }
 
         System.out.println("universal round tests");
