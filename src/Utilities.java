@@ -85,7 +85,7 @@ public class Utilities {
     }
 
     public static int[] OpSort(int[] array)
-    {
+    {//todo
         /*
         switch
         select sort
@@ -96,9 +96,6 @@ public class Utilities {
         return array;
     }
 
-public static double reverseMultiply(double number,double operator){ //todo idk
-        return 0.0;
-}
 
 
     public static int majorityElement(int[] nums) {
@@ -311,7 +308,7 @@ public static double reverseMultiply(double number,double operator){ //todo idk
             export2[(i+shift) % export.length] = export[i];
         }
 
-        }else //negativní posun //todo opravit
+        }else //negativní posun
         {
 
             shift = shift % export.length;
@@ -352,7 +349,6 @@ public static double reverseMultiply(double number,double operator){ //todo idk
     //todo open link html
     //todo rand array (delka,min,max)
     //todo konverze mezi texty a čísly (String,int)
-    //todo okrouhlení
 
     //maybe later
     //todo aritmetická posloupnost

@@ -71,8 +71,16 @@ public static final double defaultTreshold = 50;
         return newSample;
     }
 
-
-    public static double epicRound(double number,double roundKey){ //inspired by Excel mround
+    /**
+     * rounding key is multiple .
+     * rounding is on that multiple .
+     * treshold is rounded down
+     * inspired by Excel MRound
+     * @param number
+     * @param roundKey
+     * @return
+     */
+    public static double epicRound(double number,double roundKey){
         if (roundKey == 0) { //todo změnit smyčky na výpočet násobku
             return 0;
         }
@@ -138,9 +146,10 @@ public static final double defaultTreshold = 50;
      * @param roundDirection
      * input = 1.5
      * UpAndDown → depends on tresholdMode
-     * Zero →  1
-     * PlusInfinity → 2
-     * MinusInfinity → 1
+     * PlusInfinity → 2 (ceil)
+     * MinusInfinity → 1 (floor)
+     * FromZero → 2 (up)
+     * ToZero → 1 (down)
      * @param tresholdMode
      *  input = 0.5
      *  Up →  1
@@ -161,7 +170,15 @@ public static final double defaultTreshold = 50;
     public static double ultimateRound(double number,RoundDirection roundDirection,TresholdMode tresholdMode,double roundKey , double treshold){
 
         if (roundKey == 0) {
+         /*   new IllegalArgumentException(
+                    "RoundingKey should be not zero"
+            ).printStackTrace();*/
             return 0;
+        }
+        if (treshold < 0 || treshold > 100) {
+         /*   new IllegalArgumentException(
+                    "Treshold should be in range (0,100)"
+            ).printStackTrace();*/
         }
 
         number = roundClean(number);
@@ -173,7 +190,8 @@ public static final double defaultTreshold = 50;
 
         if(number > 0) {
 
-            while (number > newKey && i < iterationsMaximum) {
+            while (number > newKey && i < iterationsMaximum) { //todo změnit smyčky na výpočet násobku //ale možná jsou smyčky přesnější
+
                 newKey = newKey + roundKey;
                 i++;
             }

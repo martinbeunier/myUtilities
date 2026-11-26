@@ -14,9 +14,9 @@ public class Main{
       //  textTest();
        // epicRoundTest();
        // rotateTest();
-        testUltimateRound();
+       // testUltimateRound();
 
-        /*
+/*
         System.out.println(Round.roundClean2(Math.PI)); // vypsat celé
         System.out.println(Round.roundClean2(0.1/3.0)); // vpysat všechny 3
         System.out.println(Round.roundClean2(0.33333333331));  // vymazat 1
@@ -31,23 +31,34 @@ public class Main{
 
     public static void testUltimateRound() {
         System.out.println("Treshold mode test:");
-        System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //3
-        System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,Round.defaultTreshold)); //2.5
-        System.out.println(Round.ultimateRound(2.5,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,Round.defaultTreshold)); //2
+        if(true ) {
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Up, Round.defaultRoundKey, Round.defaultTreshold)); //3
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Stay, Round.defaultRoundKey, Round.defaultTreshold)); //2.5
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, Round.defaultTreshold)); //2
 
 
-        System.out.println(Round.ultimateRound(0.3,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,30)); //1
-        System.out.println(Round.ultimateRound(0.3,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,30)); //0.3
-        System.out.println(Round.ultimateRound(0.3,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,30)); // 0
+            System.out.println(Round.ultimateRound(0.3, RoundDirection.UpAndDown, TresholdMode.Up, Round.defaultRoundKey, 30)); //1
+            System.out.println(Round.ultimateRound(0.3, RoundDirection.UpAndDown, TresholdMode.Stay, Round.defaultRoundKey, 30)); //0.3
+            System.out.println(Round.ultimateRound(0.3, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, 30)); // 0
 
-        System.out.println(Round.ultimateRound(-2.5,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,Round.defaultTreshold)); //-2
-        System.out.println(Round.ultimateRound(-2.5,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,Round.defaultTreshold)); //-2.5
-        System.out.println(Round.ultimateRound(-2.5,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,Round.defaultTreshold)); //-3
+            System.out.println(Round.ultimateRound(-2.5, RoundDirection.UpAndDown, TresholdMode.Up, Round.defaultRoundKey, Round.defaultTreshold)); //-2
+            System.out.println(Round.ultimateRound(-2.5, RoundDirection.UpAndDown, TresholdMode.Stay, Round.defaultRoundKey, Round.defaultTreshold)); //-2.5
+            System.out.println(Round.ultimateRound(-2.5, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, Round.defaultTreshold)); //-3
 
 
-        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Up,Round.defaultRoundKey,30)); //0
-        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Stay,Round.defaultRoundKey,30)); //-0.3
-        System.out.println(Round.ultimateRound(-0.3,RoundDirection.UpAndDown,TresholdMode.Down,Round.defaultRoundKey,30)); // -1
+            System.out.println(Round.ultimateRound(-0.3, RoundDirection.UpAndDown, TresholdMode.Up, Round.defaultRoundKey, 30)); //0
+            System.out.println(Round.ultimateRound(-0.3, RoundDirection.UpAndDown, TresholdMode.Stay, Round.defaultRoundKey, 30)); //-0.3
+            System.out.println(Round.ultimateRound(-0.3, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, 30)); // -1
+        }
+        System.out.println("Extreme values");
+        if(true) {
+            System.out.println(Round.ultimateRound(0, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, Round.defaultTreshold));
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Down, 0, Round.defaultTreshold));
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, 0));
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, 101));
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, -100));
+            System.out.println(Round.ultimateRound(2.5, RoundDirection.UpAndDown, TresholdMode.Down, Round.defaultRoundKey, 0.1));
+        }
 
         System.out.println("Ai trasholdMode stay , roundKey 10,direction up and down");
         double roundKey = 10;
@@ -633,9 +644,9 @@ public class Main{
         System.out.println("liché pole");
         Utilities.printArray(Utilities.rotateArray(myNumbers7,4));
         Utilities.printArray(Utilities.rotateArray(myNumbers7,20));
-        Utilities.printArray(Utilities.rotateArray(myNumbers7,-3)); //todo opravit
-        Utilities.printArray(Utilities.rotateArray(myNumbers7,-12)); //todo opravit
-        Utilities.printArray(Utilities.rotateArray(myNumbers7,21)); //todo opravit
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,-3));
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,-12));
+        Utilities.printArray(Utilities.rotateArray(myNumbers7,21));
     }
 
 }

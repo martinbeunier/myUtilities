@@ -25,7 +25,9 @@ public static final String Ahoj = "Ahoj";
 
    }
 
-//string sort -1,-2,
+
+
+
     public static int[] stalinSort(int[] array){
 
         int max = array[0];
@@ -55,6 +57,18 @@ public static final String Ahoj = "Ahoj";
 
         return export;
     }
+
+    /**
+     * Joke :
+     * every input is constant
+     * @param number
+     * @return
+     */
+    public static int derivate(int number){
+       return 0;
+    }
+
+    //string sort -1,-2,
     public static int[] thanosSort(int[] array){return array;}
     public static int[] slowSort(int[] array){return array;}
     public static int[] sleepsort(int[] array){return array;}
