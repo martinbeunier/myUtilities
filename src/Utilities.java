@@ -91,6 +91,7 @@ public class Utilities {
         select sort
         merge sort
         radix sort
+        counting sort
 
         */
         return array;

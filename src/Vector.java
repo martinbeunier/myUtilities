@@ -54,6 +54,35 @@ public class Vector {
         }
         return export;
     }
+
+    public static double[] crossProduct(double[] u ,double[] v) {
+        if (v.length != 3 || u.length != 3) {
+            throw new IllegalArgumentException("Bad sizes of vectors");
+        }
+
+
+
+
+        double[] export = new double[3];
+
+        double i = Matrix.determinant22(new double[][]
+                {{u[1],u[2]},
+                {v[1],v[2]}});
+        double j = - Matrix.determinant22(new double[][]
+                {{u[0],u[2]},
+                {v[0],v[2]}});
+        double k = Matrix.determinant22(new double[][]
+                {{u[0],u[1]},
+                {v[0],v[1]}});
+
+
+        export[0] = i;
+        export[1] = j;
+        export[2] = k;
+
+
+        return export;
+    }
     //endregion
     public static double norm(double[] v) { //  ||v||  Eukleid
         return Math.sqrt(   multiply(v,v));

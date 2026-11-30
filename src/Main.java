@@ -5,17 +5,21 @@ import static java.util.Collections.swap;
 public class Main{
     public static void main(String[] args) {
 
+        double[] u = {1, 0, 0};
+        double[] v = {0, 1, 0};
+
+        Utilities.printArray(Vector.crossProduct(u,v));
 
 
 
-
-      //  matrixTest();
-       // statisticsTest();
-      //  textTest();
-       // epicRoundTest();
-       // rotateTest();
-       // testUltimateRound();
-
+/*
+        matrixTest();
+       statisticsTest();
+        textTest();
+        epicRoundTest();
+        rotateTest();
+        testUltimateRound();
+*/
 /*
         System.out.println(Round.roundClean2(Math.PI)); // vypsat celé
         System.out.println(Round.roundClean2(0.1/3.0)); // vpysat všechny 3
