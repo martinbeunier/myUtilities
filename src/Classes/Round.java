@@ -4,7 +4,7 @@ public class Round {
 
 public static final double defaultTreshold = 50;
     public static final double defaultRoundKey = 1;
-    private static double roundClean(double number) {
+    public static double roundClean(double number) {
        /* return BigDecimal.valueOf(number)
                 .setScale(12, RoundingMode.HALF_UP)
                 .doubleValue();*/

@@ -376,58 +376,59 @@ public static double[][]copyMatrix(double[][] matrix) {
         }
         return export;
     }
+
     public static double[][] gausJordanElimination(double[][] matrix){
 
-        for (int everyRow = 0; everyRow < getRowsCount(matrix); everyRow++) {
+        int pivotRow = 0;
 
-            while (matrix[everyRow][everyRow] == 0){
-                swapRows(matrix,everyRow,(everyRow +1)%getRowsCount(matrix));
-                printMatrix(matrix);
+        for (int everyColumn = 0;  everyColumn < getColumnsCount(matrix) && pivotRow < getRowsCount(matrix);  everyColumn++) {
+
+            int j = pivotRow;
+
+            //prohození řádků
+            while (j < getRowsCount(matrix) && matrix[j][everyColumn] == 0){
+                j++;
             }
 
-            double multiplayer =  1.0/ matrix[everyRow][everyRow];
+            if (j == getRowsCount(matrix)){
+                continue;
+            }
+
+            swapRows(matrix, pivotRow, j);
+
+
 
             //předělání čísla na 1
+            double multiplayer = 1.0 / matrix[pivotRow][everyColumn];
+
             for (int multiplyInRow = 0; multiplyInRow < getColumnsCount(matrix); multiplyInRow++) {
-                matrix[everyRow][multiplyInRow] =  multiplayer * matrix[everyRow][multiplyInRow];
-
-
+                matrix[pivotRow][multiplyInRow] *= multiplayer;
             }
 
-            printMatrix(matrix);
+
 
             //odečítaní řádků
-
             for (int overideEveryRow = 0; overideEveryRow < getRowsCount(matrix); overideEveryRow++)
             {
-                if(overideEveryRow != everyRow){
 
-                    double factor =  matrix[overideEveryRow][  everyRow];
-                    System.out.println(factor);
+                if(overideEveryRow != pivotRow)
+                {
 
-                    for (int changingInRow = 0; changingInRow < getColumnsCount(matrix); changingInRow++) {
+                    double factor = matrix[overideEveryRow][everyColumn];
 
-
-
-                        matrix[overideEveryRow][changingInRow] = matrix[overideEveryRow][changingInRow]-matrix[everyRow][changingInRow] * factor;
-
-
+                    for (int changingInRow = 0; changingInRow < getColumnsCount(matrix); changingInRow++)
+                    {
+                        matrix[overideEveryRow][changingInRow] = Round.roundClean(matrix[overideEveryRow][changingInRow] - matrix[pivotRow][changingInRow] * factor);
                     }
-
-
-
                 }
             }
-            printMatrix(matrix);
 
-
+            pivotRow++;
         }
-
-
-
 
         return matrix;
     }
+
 
     public static void swapRows(double[][] matrix,int row1 , int row2){
         for (int i = 0; i < getColumnsCount(matrix); i++) {

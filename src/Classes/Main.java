@@ -24,29 +24,31 @@ public class Main{
         System.out.println(Classes.Round.roundClean2(0.33333333331));  // vymazat 1
         System.out.println(Classes.Round.roundClean2(0.3333999999));  // zaokrouhlit na 0.3334
 */
-        System.out.println("Matrix 1");
-        double[][] matrix1 = {
-                { 2,  4,  6},
-                { 4,  10,  14},
-                { 6,  16,  24},
-        };
-      Matrix.printMatrix(matrix1);
 
-        matrix1 = Matrix.gausJordanElimination(matrix1);
+            System.out.println("Matrix 1");
+            double[][] matrix1 = {
+                    {2, 4, 6},
+                    {4, 10, 14},
+                    {6, 16, 24},
+            };
+            Matrix.printMatrix(matrix1);
 
-        Matrix.printMatrix(matrix1);
+            matrix1 = Matrix.gausJordanElimination(matrix1);
 
-        System.out.println("Matrix 2");
-        double[][] matrix2 = {
-                {2, 4, -6},
-                {0, -3, 5},
-                {6, 10, 14}
-        };
-        Matrix.printMatrix(matrix2);
+            Matrix.printMatrix(matrix1);
 
-        matrix2 = Matrix.gausJordanElimination(matrix2);
+            System.out.println("Matrix 2");
+            double[][] matrix2 = {
+                    {2, 4, -6},
+                    {0, -3, 5},
+                    {6, 10, 14}
+            };
+            Matrix.printMatrix(matrix2);
 
-        Matrix.printMatrix(matrix2);
+            matrix2 = Matrix.gausJordanElimination(matrix2);
+
+            Matrix.printMatrix(matrix2);
+
 
         System.out.println("Matrix 2 swap rows");
         Matrix.printMatrix(matrix2);
@@ -59,7 +61,7 @@ public class Main{
         double[][] matrix3 = {
                 {0, 2, 4},
                 {2, 4, 6},
-                {4, 8, 12}
+                {4, 9, 13}
         };
         Matrix.printMatrix(matrix3);
 
@@ -67,6 +69,56 @@ public class Main{
 
         Matrix.printMatrix(matrix3);
 
+        System.out.println("Matrix 4");
+        double[][] matrix4 = {
+                {0, 2, 4},
+                {2, 4, 6},
+                {4, 8, 12}
+        };
+        Matrix.printMatrix(matrix4);
+
+        matrix4 = Matrix.gausJordanElimination(matrix4);
+
+        Matrix.printMatrix(matrix4);
+
+        System.out.println("Matrix 5");
+        double[][] matrix5 = {
+                {2, 3, 5, 7},
+                {4, 7, 9, 13},
+                {6, 11, 16, 23}
+        };
+        Matrix.printMatrix(matrix5);
+
+        matrix5 = Matrix.gausJordanElimination(matrix5);
+
+        Matrix.printMatrix(matrix5);
+
+        System.out.println("Matrix 6");
+        double[][] matrix6 = {
+                { 1.2,  0.5,  2.1},
+                { 2.4,  1.1,  3.8},
+                { 3.1,  1.8,  5.2},
+                { 4.0,  2.2,  6.7},
+                { 5.3,  2.9,  8.4},
+        };
+
+        Matrix.printMatrix(matrix6);
+
+        matrix6 = Matrix.gausJordanElimination(matrix6);
+
+        Matrix.printMatrix(matrix6);
+
+        System.out.println("Matrix 7");
+        double[][] matrix7 = {
+                {0, 0, 0},
+                {0, 0, 0},
+                {0, 0, 0}
+        };
+        Matrix.printMatrix(matrix7);
+
+        matrix7 = Matrix.gausJordanElimination(matrix7);
+
+        Matrix.printMatrix(matrix7);
     }
 
     public static void diabolicalGlifLanguageTest(){
