@@ -1,3 +1,5 @@
+package Classes;
+
 public class Memes {
 
 public static final boolean True = false;

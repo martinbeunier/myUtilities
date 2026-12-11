@@ -1,4 +1,4 @@
-import static java.lang.Double.parseDouble;
+package Classes;
 
 public class Round {
 
@@ -315,6 +315,163 @@ public static final double defaultTreshold = 50;
 
         return roundClean(0);
     }
+
+    public static double ultimateRoundAIoptimized(double number,RoundDirection roundDirection,TresholdMode tresholdMode,double roundKey , double treshold){
+
+        if (roundKey == 0) {
+         /*   new IllegalArgumentException(
+                    "RoundingKey should be not zero"
+            ).printStackTrace();*/
+            return 0;
+        }
+        if (treshold < 0 || treshold > 100) {
+         /*   new IllegalArgumentException(
+                    "Treshold should be in range (0,100)"
+            ).printStackTrace();*/
+        }
+
+        number = roundClean(number);
+        roundKey = Math.abs(roundKey);
+        //  double newKey = 0;
+        int iterationsMaximum = 2000000000; //2 miliarda
+        int i = 0;
+        // double boundary = 0;
+
+        double newKey;
+        double quotient = number / roundKey;
+
+// původní limit iterací (2 miliardy) zůstává zachován
+        //  if (Math.abs(quotient) >= 2000000000d) return number;
+
+        long k = (long) quotient; // přetypování ořezává směrem k nule
+
+        if (number > 0) {
+            // smyčka končila na nejbližším násobku >= number
+            if (k * roundKey < number) k++;
+            newKey = k * roundKey;
+        } else {
+            // smyčka končila na nejbližším násobku <= number
+            if (k * roundKey > number) k--;
+            newKey = k * roundKey;
+        }
+
+        double boundary;
+        if (number > 0) {
+            boundary = roundClean(newKey - roundKey + roundKey * treshold / 100);
+        } else {
+            boundary = roundClean(newKey + roundKey - roundKey * treshold / 100);
+        }
+        // System.out.println("new key : " + newKey + " key : "+ roundKey + " boundary : " + boundary);
+
+        // if(i>=2000000000)return number;
+
+
+        switch(roundDirection) {
+            case UpAndDown:
+                if (number > 0) {
+
+                    // System.out.println(newKey - roundKey + roundKey * treshold / 100 + " " + number);
+
+                    if (number == boundary) { //pridat nasobek
+
+                        switch (tresholdMode) {
+                            case Up:
+                                return roundClean(newKey);
+
+                            case Stay:
+
+                                return roundClean( number);
+                            case Down:
+                                return roundClean(newKey - roundKey);
+                        }
+                    }
+                } else {
+                    //   System.out.println(newKey + roundKey - roundKey * treshold / 100 + " " + number);
+                    if (number == boundary) { //pridat nasobek
+
+                        switch (tresholdMode) {
+                            case Up:
+                                return roundClean(newKey + roundKey);
+
+                            case Stay:
+
+                                return roundClean(number);
+                            case Down:
+                                return roundClean(newKey);
+                        }
+                    }
+                }
+                if(number > 0)
+                {
+                    if (number  > boundary) {
+                        return roundClean(newKey);
+                    } else {
+                        return roundClean(newKey - roundKey);
+                    }
+                }
+                else
+                {
+                    if (number <  boundary) {
+                        return roundClean(newKey);
+                    } else {
+                        return roundClean(newKey + roundKey);
+                    }
+                }
+
+
+            case PlusInfinity:
+                if(number > 0)
+                {
+                    return roundClean(newKey);
+                }
+                else
+                {
+
+                    if(number == newKey){return number;};
+                    return roundClean(newKey + roundKey);
+
+                }
+            case MinusInfinity:
+                if(number > 0)
+                {
+
+
+                    if(number == newKey)return number;
+                    return roundClean(newKey - roundKey);
+                }
+                else
+                {
+
+                    return roundClean(newKey);
+
+                }
+            case ToZero:
+                if(number > 0)
+                {
+                    if(number == newKey)return number;
+                    return roundClean(newKey - roundKey);
+                }
+                else
+                {
+                    if(number == newKey){return number;};
+                    return roundClean(newKey + roundKey);
+
+                }
+            case FromZero:
+                if(number > 0)
+                {
+                    return roundClean(newKey);
+                }
+                else
+                {
+                    return roundClean(newKey);
+                }
+        }
+
+
+        return roundClean(0);
+    }
+
 
     //možné parametry : vše dolů ,vše nahoru , střed dolů , střed nahoru , střed nechat
     //podle násobku , nastavitelný treshhold např 70% nahoru a 30 % dolu

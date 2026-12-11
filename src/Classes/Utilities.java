@@ -1,3 +1,5 @@
+package Classes;
+
 import java.util.HashSet;
 
 public class Utilities {
@@ -96,6 +98,7 @@ public class Utilities {
         */
         return array;
     }
+
 
 
 
@@ -335,8 +338,53 @@ public class Utilities {
         }
 
 
-
         return export2;
+
+
+    }
+
+
+    public static int upLog(double number ,int base){
+
+        if(base <= 1 || number <= 0){
+            //throw new IllegalArgumentException("Undefined base or number");
+            return -1;
+        }
+
+        int root = 0;
+        int newBase = 1;
+        while( newBase < number){
+            root ++;
+            newBase = newBase * base;
+
+            if (newBase > Integer.MAX_VALUE / base) {
+                return Integer.MAX_VALUE;
+                // break;
+            }
+            //  System.out.println(newBase);
+        }
+        return root;
+    }
+
+    public static int downLog(double number ,int base){
+        if(base <= 1 || number <= 0){
+            //  throw new IllegalArgumentException("Undefined base or number");
+            return -1;
+        }
+
+        int root = 0;
+        int newBase = 1;
+        while( newBase <= number){
+            root ++;
+            newBase = newBase * base;
+
+
+            if (newBase > Integer.MAX_VALUE / base) {
+                return Integer.MAX_VALUE;
+            }
+            //  System.out.println(newBase);
+        }
+        return root-1;
     }
 
 

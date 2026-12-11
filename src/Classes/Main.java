@@ -1,36 +1,120 @@
-import com.sun.jdi.VoidType;
+package Classes;
 
-import static java.util.Collections.swap;
+import static Classes.GlifLanguage.*;
 
 public class Main{
     public static void main(String[] args) {
 
+
+
+
+     //   matrixTest();
+     //   statisticsTest();
+      //  textTest();
+      //  epicRoundTest();
+      //  rotateTest();
+       // testUltimateRound();
+       // crosProductTest();
+       // logTest();
+       // diabolicalGlifLanguageTest();
+
+        /* trash
+        System.out.println(Classes.Round.roundClean2(Math.PI)); // vypsat celé
+        System.out.println(Classes.Round.roundClean2(0.1/3.0)); // vpysat všechny 3
+        System.out.println(Classes.Round.roundClean2(0.33333333331));  // vymazat 1
+        System.out.println(Classes.Round.roundClean2(0.3333999999));  // zaokrouhlit na 0.3334
+*/
+        System.out.println("Matrix 1");
+        double[][] matrix1 = {
+                { 2,  4,  6},
+                { 4,  10,  14},
+                { 6,  16,  24},
+        };
+      Matrix.printMatrix(matrix1);
+
+        matrix1 = Matrix.gausJordanElimination(matrix1);
+
+        Matrix.printMatrix(matrix1);
+
+        System.out.println("Matrix 2");
+        double[][] matrix2 = {
+                {2, 4, -6},
+                {0, -3, 5},
+                {6, 10, 14}
+        };
+        Matrix.printMatrix(matrix2);
+
+        matrix2 = Matrix.gausJordanElimination(matrix2);
+
+        Matrix.printMatrix(matrix2);
+
+        System.out.println("Matrix 2 swap rows");
+        Matrix.printMatrix(matrix2);
+
+        Matrix.swapRows(matrix2,0,1);
+
+        Matrix.printMatrix(matrix2);
+
+        System.out.println("Matrix 3");
+        double[][] matrix3 = {
+                {0, 2, 4},
+                {2, 4, 6},
+                {4, 8, 12}
+        };
+        Matrix.printMatrix(matrix3);
+
+        matrix3 = Matrix.gausJordanElimination(matrix3);
+
+        Matrix.printMatrix(matrix3);
+
+    }
+
+    public static void diabolicalGlifLanguageTest(){
+        int[] myNumbers4 = {2,3,2,1,3,4,5,6,8};
+
+        double[][] myNumbers3 = {
+                { 2,  1,  3,  0,  4},
+                { 1,  3,  0,  2,  1},
+                { 0,  2,  4,  1,  3},
+                { 3,  0,  1,  5,  2},
+                { 1,  4,  2,  3,  6}
+        };
+
+
+
+        System.out.println(Utilities.sum(myNumbers4));
+
+        __( Σ (myNumbers4   ));
+
+
+
+        __( II(myNumbers3));
+
+        __(ƒ(II(-5)));
+    }
+
+    public static void crosProductTest(){
         double[] u = {1, 0, 0};
         double[] v = {0, 1, 0};
 
         Utilities.printArray(Vector.crossProduct(u,v));
+    }
+    public static void logTest(){
+        System.out.println(Utilities.upLog(10,2));  // 4
+        System.out.println(Utilities.downLog(10,2)); //3
+        System.out.println(Utilities.upLog(16,2));  //4
+        System.out.println(Utilities.downLog(16,2));//4
+        System.out.println(Utilities.downLog(2,2)); //2
 
+        System.out.println("extrem");
+        System.out.println(Utilities.downLog(1,2));
+        System.out.println(Utilities.downLog(0,2));
+        System.out.println(Utilities.downLog(16,1));
+        System.out.println(Utilities.downLog(16,0));
+        System.out.println(Utilities.downLog(-16,1));
+        System.out.println(Utilities.downLog(16,-1));
 
-
-/*
-        matrixTest();
-       statisticsTest();
-        textTest();
-        epicRoundTest();
-        rotateTest();
-        testUltimateRound();
-*/
-/*
-        System.out.println(Round.roundClean2(Math.PI)); // vypsat celé
-        System.out.println(Round.roundClean2(0.1/3.0)); // vpysat všechny 3
-        System.out.println(Round.roundClean2(0.33333333331));  // vymazat 1
-        System.out.println(Round.roundClean2(0.3333999999));  // zaokrouhlit na 0.3334
-*/
-
-
-
-
-
+        System.out.println(Utilities.downLog(1600000000,2));
     }
 
     public static void testUltimateRound() {
@@ -437,8 +521,8 @@ public class Main{
         double[] vector2 = {1,2};
         //{1, 2}, {3, 4},{5,6}};
         Matrix.printMatrix(Matrix.multiplyVA(mask,vector));
-        // Matrix.printMatrix(Matrix.multiplyAV(mask,vector));
-        // Matrix.printMatrix(Matrix.multiplyVA(mask,vector2));
+        // Classes.Matrix.printMatrix(Classes.Matrix.multiplyAV(mask,vector));
+        // Classes.Matrix.printMatrix(Classes.Matrix.multiplyVA(mask,vector2));
         Matrix.printMatrix(Matrix.multiplyAV(mask,vector2));
 
         System.out.println(Utilities.factorial(5));
@@ -644,7 +728,7 @@ public class Main{
         System.out.println("polovina");
         Utilities.printArray(Utilities.rotateArray(myNumbers6,4));
         Utilities.printArray(Utilities.rotateArray(myNumbers6,-4));
-        //Utilities.printArray(myNumbers6);
+        //Classes.Utilities.printArray(myNumbers6);
         System.out.println("liché pole");
         Utilities.printArray(Utilities.rotateArray(myNumbers7,4));
         Utilities.printArray(Utilities.rotateArray(myNumbers7,20));

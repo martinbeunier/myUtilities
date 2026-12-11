@@ -1,6 +1,8 @@
+package Classes;
+
 public class UI {
     /**
-     * UI method for center grafic object in 1 axis
+     * Classes.UI method for center grafic object in 1 axis
      *
      * @param objectSize (width or height)
      * @param screenSize (width or height)
@@ -14,7 +16,7 @@ public class UI {
     }
 
     /**
-     * UI method for setting ofset or size of grafic object in 1 axis
+     * Classes.UI method for setting ofset or size of grafic object in 1 axis
      *
      * @param percent What size you want (width or height)
      * @param size (screen size)(width or height)

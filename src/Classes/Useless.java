@@ -1,3 +1,5 @@
+package Classes;
+
 public class Useless {
 
     public static int fibonaci(int n){
@@ -58,4 +60,6 @@ public class Useless {
 
         return newText;
     }
+
+
 }

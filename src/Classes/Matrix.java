@@ -1,3 +1,5 @@
+package Classes;
+
 public class Matrix {
 
     //region basic methods
@@ -374,14 +376,76 @@ public static double[][]copyMatrix(double[][] matrix) {
         }
         return export;
     }
+    public static double[][] gausJordanElimination(double[][] matrix){
+
+        for (int everyRow = 0; everyRow < getRowsCount(matrix); everyRow++) {
+
+            while (matrix[everyRow][everyRow] == 0){
+                swapRows(matrix,everyRow,(everyRow +1)%getRowsCount(matrix));
+                printMatrix(matrix);
+            }
+
+            double multiplayer =  1.0/ matrix[everyRow][everyRow];
+
+            //předělání čísla na 1
+            for (int multiplyInRow = 0; multiplyInRow < getColumnsCount(matrix); multiplyInRow++) {
+                matrix[everyRow][multiplyInRow] =  multiplayer * matrix[everyRow][multiplyInRow];
+
+
+            }
+
+            printMatrix(matrix);
+
+            //odečítaní řádků
+
+            for (int overideEveryRow = 0; overideEveryRow < getRowsCount(matrix); overideEveryRow++)
+            {
+                if(overideEveryRow != everyRow){
+
+                    double factor =  matrix[overideEveryRow][  everyRow];
+                    System.out.println(factor);
+
+                    for (int changingInRow = 0; changingInRow < getColumnsCount(matrix); changingInRow++) {
+
+
+
+                        matrix[overideEveryRow][changingInRow] = matrix[overideEveryRow][changingInRow]-matrix[everyRow][changingInRow] * factor;
+
+
+                    }
+
+
+
+                }
+            }
+            printMatrix(matrix);
+
+
+        }
+
+
+
+
+        return matrix;
+    }
+
+    public static void swapRows(double[][] matrix,int row1 , int row2){
+        for (int i = 0; i < getColumnsCount(matrix); i++) {
+            double temp = matrix[row1][i];
+            matrix[row1][i] =  matrix[row2][i];
+            matrix[row2][i] = temp;
+
+        }
+    }
+
 
     public static double[] convertToVector(double[][] matrix){
 
         if(matrix.length == 0){
-            throw new IllegalArgumentException("Matrix must not be empty");
+            throw new IllegalArgumentException("Classes.Matrix must not be empty");
         }
         if(matrix.length > 1 && matrix[0].length > 1){
-            throw new IllegalArgumentException("Matrix mustn´t have sizes n*m ");
+            throw new IllegalArgumentException("Classes.Matrix mustn´t have sizes n*m ");
         }
         double[] export;
 
@@ -404,6 +468,6 @@ public static double[][]copyMatrix(double[][] matrix) {
 
 
     private static double[][] inversion(double[][] matrix){return matrix;}
-    private static double[][] elimination(double[][] matrix){return matrix;}//gaus
+
 
 }

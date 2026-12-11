@@ -1,3 +1,5 @@
+package Classes;
+
 public class Vector {
     //region vector vector
     public static double multiply(double[] v ,double[] u) { // dot product
