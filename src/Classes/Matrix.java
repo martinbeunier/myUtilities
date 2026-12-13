@@ -377,11 +377,19 @@ public static double[][]copyMatrix(double[][] matrix) {
         return export;
     }
 
-    public static double[][] gausJordanElimination(double[][] matrix){
+    public static double[][] gausJordanElimination(double[][] matrix) {
+        return gausJordanElimination(matrix , 0);
+    }
+
+    public static double[][] gausJordanElimination(double[][] matrix,int extension) {
+
+        if (extension > getColumnsCount(matrix) || extension < 0) {
+            throw new IllegalArgumentException("extension is minus or bigger than matrix count");
+        }
 
         int pivotRow = 0;
 
-        for (int everyColumn = 0;  everyColumn < getColumnsCount(matrix) && pivotRow < getRowsCount(matrix);  everyColumn++) {
+        for (int everyColumn = 0;  everyColumn < getColumnsCount(matrix) && pivotRow < getRowsCount(matrix) -extension;  everyColumn++) {
 
             int j = pivotRow;
 
@@ -416,7 +424,7 @@ public static double[][]copyMatrix(double[][] matrix) {
 
                     double factor = matrix[overideEveryRow][everyColumn];
 
-                    for (int changingInRow = 0; changingInRow < getColumnsCount(matrix); changingInRow++)
+                    for (int changingInRow = 0; changingInRow < getColumnsCount(matrix) ; changingInRow++)
                     {
                         matrix[overideEveryRow][changingInRow] = Round.roundClean(matrix[overideEveryRow][changingInRow] - matrix[pivotRow][changingInRow] * factor);
                     }
@@ -427,6 +435,73 @@ public static double[][]copyMatrix(double[][] matrix) {
         }
 
         return matrix;
+    }
+
+    public static double[][] inversion(double[][] matrix) {
+        if (getColumnsCount(matrix)!=getRowsCount(matrix) ) {
+            throw new IllegalArgumentException("Bad sizes of matrix");
+        }
+        if (determinant (matrix)==0 ) {
+            throw new IllegalArgumentException("Matrix is singular");
+        }
+
+        double[][] inputMatrix = copyMatrix(matrix);
+        double[][] exportMatrix = identityMatrix(getRowsCount(inputMatrix));
+
+
+
+        int pivotRow = 0;
+
+        for (int everyColumn = 0;  everyColumn < getColumnsCount(inputMatrix) && pivotRow < getRowsCount(inputMatrix) ;  everyColumn++) {
+
+            int j = pivotRow;
+
+            //prohození řádků
+            while (j < getRowsCount(inputMatrix) && inputMatrix[j][everyColumn] == 0){
+                j++;
+            }
+
+            if (j == getRowsCount(inputMatrix)){
+                continue;
+            }
+
+            swapRows(inputMatrix, pivotRow, j);
+            swapRows(exportMatrix, pivotRow, j);
+
+
+            //předělání čísla na 1
+            double multiplayer = 1.0 / inputMatrix[pivotRow][everyColumn];
+
+
+            for (int multiplyInRow = 0; multiplyInRow < getColumnsCount(inputMatrix); multiplyInRow++) {
+                inputMatrix[pivotRow][multiplyInRow] *= multiplayer;
+                exportMatrix[pivotRow][multiplyInRow] *= multiplayer;
+            }
+
+
+
+            //odečítaní řádků
+            for (int overideEveryRow = 0; overideEveryRow < getRowsCount(inputMatrix); overideEveryRow++)
+            {
+
+                if(overideEveryRow != pivotRow)
+                {
+
+                    double factor = inputMatrix[overideEveryRow][everyColumn];
+
+
+                    for (int changingInRow = 0; changingInRow < getColumnsCount(inputMatrix) ; changingInRow++)
+                    {
+                        inputMatrix[overideEveryRow][changingInRow] = Round.roundClean(inputMatrix[overideEveryRow][changingInRow] - inputMatrix[pivotRow][changingInRow] * factor);
+                        exportMatrix[overideEveryRow][changingInRow] = Round.roundClean(exportMatrix[overideEveryRow][changingInRow] - exportMatrix[pivotRow][changingInRow] * factor);
+                    }
+                }
+            }
+
+            pivotRow++;
+        }
+
+        return exportMatrix;
     }
 
 
@@ -468,7 +543,16 @@ public static double[][]copyMatrix(double[][] matrix) {
 
 
 
-    private static double[][] inversion(double[][] matrix){return matrix;}
 
 
 }
+/*
+todo
+Metoda              	Obtížnost	Přínos
+rank()	                Nízká   	Velký
+isLinearlyIndependent()	Nízká	    Střední
+polynomialInterpolation()	Střední	Velký
+nullSpace()         	Vyšší	    Velký
+
+
+ */

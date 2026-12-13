@@ -119,6 +119,82 @@ public class Main{
         matrix7 = Matrix.gausJordanElimination(matrix7);
 
         Matrix.printMatrix(matrix7);
+
+        System.out.println("Matrix 8 inversion");
+        double[][] matrix8 = {
+                {2, 4, 6},
+                {4, 10, 14},
+                {6, 16, 24},
+        };
+        Matrix.printMatrix(matrix8);
+        System.out.println("det = " + Matrix.determinant(matrix8));
+        Matrix.printMatrix(Matrix.inversion(matrix8));
+
+
+        test("Matrix 9", new double[][]{
+                {4, 7},
+                {2, 6},
+        });
+
+        test("Matrix 10", new double[][]{
+                {4, 7, 2},
+                {3, 6, 1},
+                {2, 5, 3},
+        });
+
+        test("Matrix 11", new double[][]{
+                {0, 2, 1},
+                {1, 0, 0},
+                {0, 1, 1},
+        });
+
+        test("Matrix 12", new double[][]{
+                {2, 0, 0},
+                {0, 4, 0},
+                {0, 0, 5},
+        });
+
+        test("Matrix 13", new double[][]{
+                {1.5, 2.5},
+                {0.5, 1.5},
+        });
+
+        test("Matrix 14", new double[][]{
+                {1, 2, 3, 4},
+                {0, 1, 2, 3},
+                {0, 0, 1, 2},
+                {0, 0, 0, 1},
+        });
+
+        test("Matrix 15", new double[][]{
+                {1, 2},
+                {2, 4},
+        });
+
+        test("Matrix 16", new double[][]{
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9},
+        });
+
+        test("Matrix 17", new double[][]{
+                {1, 2, 3},
+                {4, 5, 6},
+        });
+
+
+
+    }
+    static void test(String name, double[][] m) {
+        System.out.println(name + " inversion");
+        Matrix.printMatrix(m);
+        try {
+            System.out.println("det = " + Matrix.determinant(m));
+            Matrix.printMatrix(Matrix.inversion(m));
+        } catch (ArithmeticException | IllegalArgumentException e) {
+            System.out.println("Chyba: " + e.getMessage());
+        }
+        System.out.println();
     }
 
     public static void diabolicalGlifLanguageTest(){
