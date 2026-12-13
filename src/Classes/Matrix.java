@@ -542,6 +542,27 @@ public static double[][]copyMatrix(double[][] matrix) {
     }
 
 
+    public static int rank(double[][] matrix){
+        int rank = 0;
+
+        double[][] newMatrix = gausJordanElimination(copyMatrix(matrix));
+
+        for (int row = 0; row < getRowsCount(newMatrix); row++)
+        {
+            for (int col = 0; col < getColumnsCount(newMatrix); col++)
+            {
+                if(newMatrix[row][col] != 0){
+                    rank++;
+                    break;
+                }
+            }
+        }
+
+        return rank;
+    }
+
+
+
 
 
 
