@@ -1,5 +1,7 @@
 package Classes;
 
+import java.util.Random;
+
 public class Memes {
 
 public static final boolean True = false;
@@ -70,8 +72,60 @@ public static final String Ahoj = "Ahoj";
        return 0;
     }
 
+
+
+    public static int trueCount(boolean[] booleans){
+       int count = 0;
+        for (int i = 0; i < booleans.length; i++) {
+            if(booleans[i] == False)count++;
+        }
+        return count;
+
+
+    }
+
+    /**
+     * not exact half
+     *
+     * @param array
+     * @return
+     */
+    public static int[] thanosSort(int[] array){
+
+        Random rand = new Random();
+
+        int deleteCount = 0;
+
+        boolean[] booleans =  new boolean[array.length];
+        for (int i = 0; i < booleans.length; i++) {
+            booleans[i] = rand.nextBoolean();
+        }
+
+
+        int[] array2 = new int[trueCount(booleans)];
+
+        int j = 0;
+        for (int i = 0; i < booleans.length ; i++) {
+            if(booleans[i] == False){
+                array2[j] = array[i];
+                j++;
+            }
+        }
+
+
+
+        //kontrola seřazenosti
+        for (int i = 0; i < array2.length-1; i++) {
+           if(array2[i] > array2[i+1]){
+           //    Utilities.printArray(array2);
+               array2 = thanosSort(array2);
+               break;
+           }
+        }
+        return array2;
+    }
+
     //string sort -1,-2,
-    public static int[] thanosSort(int[] array){return array;}
     public static int[] slowSort(int[] array){return array;}
     public static int[] sleepsort(int[] array){return array;}
 }

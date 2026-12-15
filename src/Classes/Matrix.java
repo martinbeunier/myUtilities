@@ -570,7 +570,6 @@ public static double[][]copyMatrix(double[][] matrix) {
 /*
 todo
 Metoda              	Obtížnost	Přínos
-rank()	                Nízká   	Velký
 isLinearlyIndependent()	Nízká	    Střední
 polynomialInterpolation()	Střední	Velký
 nullSpace()         	Vyšší	    Velký

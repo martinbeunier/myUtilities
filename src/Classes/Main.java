@@ -17,91 +17,9 @@ public class Main{
        // crosProductTest();
        // logTest();
        // diabolicalGlifLanguageTest();
-        matrixInversionEliminationTest();
+       // matrixInversionEliminationTest();
+        //rankTest();
 
-        System.out.println("Matrix 1");
-        double[][] matrix1 = {
-                {2, 4, 6},
-                {4, 10, 14},
-                {6, 16, 24},
-        };
-        Matrix.printMatrix(Matrix.gausJordanElimination(matrix1));
-        System.out.println(Matrix.rank(matrix1));
-
-        System.out.println("Matrix 4");
-        double[][] matrix4 = {
-                {0, 2, 4},
-                {2, 4, 6},
-                {4, 8, 12}
-        };
-        Matrix.printMatrix(Matrix.gausJordanElimination(matrix4));
-        System.out.println(Matrix.rank(matrix4));
-
-        System.out.println("Matrix 6");
-        double[][] matrix6 = {
-                { 1.2,  0.5,  2.1},
-                { 2.4,  1.1,  3.8},
-                { 3.1,  1.8,  5.2},
-                { 4.0,  2.2,  6.7},
-                { 5.3,  2.9,  8.4},
-        };
-        Matrix.printMatrix(Matrix.gausJordanElimination(matrix6));
-        System.out.println(Matrix.rank(matrix6));
-
-        System.out.println("m2");
-        double[][] m2 = {
-                {1, 2, 3},
-                {2, 4, 6},
-                {0, 1, 2}
-        };
-// Očekávaný rank: 2
-        Matrix.printMatrix(Matrix.gausJordanElimination(m2));
-        System.out.println(Matrix.rank(m2));
-        System.out.println("m3");
-        double[][] m3 = {
-                {1, 2, 3},
-                {0, 0, 0},
-                {0, 1, 2},
-                {0, 0, 0}
-        };
-// Očekávaný rank: 2
-        Matrix.printMatrix(Matrix.gausJordanElimination(m3));
-        System.out.println(Matrix.rank(m3));
-        System.out.println("m4");
-        double[][] m4 = {
-                {1, 2, 3, 4, 5},
-                {2, 4, 6, 8, 10}
-        };
-// Očekávaný rank: 1
-        Matrix.printMatrix(Matrix.gausJordanElimination(m4));
-        System.out.println(Matrix.rank(m4));
-
-        System.out.println("Matrix 7");
-        double[][] matrix7 = {
-                {0, 0, 0},
-                {0, 0, 0},
-                {0, 0, 0}
-        };
-        Matrix.printMatrix(Matrix.gausJordanElimination(matrix7));
-        System.out.println(Matrix.rank(matrix7));
-
-        System.out.println("m6");
-        double[][] m6 = {
-                {1, 2, 3},
-                {4, 5, 6}
-        };
-        Matrix.printMatrix(Matrix.gausJordanElimination(m6));
-        System.out.println(Matrix.rank(m6));
-
-
-        System.out.println("m7");
-        double[][] m7 = {
-                {0.1, 0.2, 0.3},
-                {0.4, 0.5, 0.6},
-                {0.7, 0.8, 0.9}
-        };
-        Matrix.printMatrix(Matrix.gausJordanElimination(m7));
-        System.out.println(Matrix.rank(m7));
 
 
 
@@ -115,12 +33,100 @@ public class Main{
         System.out.println(Classes.Round.roundClean2(0.3333999999));  // zaokrouhlit na 0.3334
 */
 
+        int[] myNumbers6 = {2,3,2,5,3,4,5,6,8,9};
+        Utilities.printArray(myNumbers6);
+       // Utilities.printArray(Memes.stalinSort(myNumbers6));
 
+        Utilities.printArray( Memes.thanosSort(myNumbers6));
 
 
 
     }
+public static void rankTest(){
+    System.out.println("Matrix 1");
+    double[][] matrix1 = {
+            {2, 4, 6},
+            {4, 10, 14},
+            {6, 16, 24},
+    };
+    Matrix.printMatrix(Matrix.gausJordanElimination(matrix1));
+    System.out.println(Matrix.rank(matrix1));
 
+    System.out.println("Matrix 4");
+    double[][] matrix4 = {
+            {0, 2, 4},
+            {2, 4, 6},
+            {4, 8, 12}
+    };
+    Matrix.printMatrix(Matrix.gausJordanElimination(matrix4));
+    System.out.println(Matrix.rank(matrix4));
+
+    System.out.println("Matrix 6");
+    double[][] matrix6 = {
+            { 1.2,  0.5,  2.1},
+            { 2.4,  1.1,  3.8},
+            { 3.1,  1.8,  5.2},
+            { 4.0,  2.2,  6.7},
+            { 5.3,  2.9,  8.4},
+    };
+    Matrix.printMatrix(Matrix.gausJordanElimination(matrix6));
+    System.out.println(Matrix.rank(matrix6));
+
+    System.out.println("m2");
+    double[][] m2 = {
+            {1, 2, 3},
+            {2, 4, 6},
+            {0, 1, 2}
+    };
+// Očekávaný rank: 2
+    Matrix.printMatrix(Matrix.gausJordanElimination(m2));
+    System.out.println(Matrix.rank(m2));
+    System.out.println("m3");
+    double[][] m3 = {
+            {1, 2, 3},
+            {0, 0, 0},
+            {0, 1, 2},
+            {0, 0, 0}
+    };
+// Očekávaný rank: 2
+    Matrix.printMatrix(Matrix.gausJordanElimination(m3));
+    System.out.println(Matrix.rank(m3));
+    System.out.println("m4");
+    double[][] m4 = {
+            {1, 2, 3, 4, 5},
+            {2, 4, 6, 8, 10}
+    };
+// Očekávaný rank: 1
+    Matrix.printMatrix(Matrix.gausJordanElimination(m4));
+    System.out.println(Matrix.rank(m4));
+
+    System.out.println("Matrix 7");
+    double[][] matrix7 = {
+            {0, 0, 0},
+            {0, 0, 0},
+            {0, 0, 0}
+    };
+    Matrix.printMatrix(Matrix.gausJordanElimination(matrix7));
+    System.out.println(Matrix.rank(matrix7));
+
+    System.out.println("m6");
+    double[][] m6 = {
+            {1, 2, 3},
+            {4, 5, 6}
+    };
+    Matrix.printMatrix(Matrix.gausJordanElimination(m6));
+    System.out.println(Matrix.rank(m6));
+
+
+    System.out.println("m7");
+    double[][] m7 = {
+            {0.1, 0.2, 0.3},
+            {0.4, 0.5, 0.6},
+            {0.7, 0.8, 0.9}
+    };
+    Matrix.printMatrix(Matrix.gausJordanElimination(m7));
+    System.out.println(Matrix.rank(m7));
+}
    public static void matrixInversionEliminationTest() {
         System.out.println("Matrix 1");
         double[][] matrix1 = {
